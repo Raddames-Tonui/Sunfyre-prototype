@@ -1,0 +1,13 @@
+.header {
+  background: var(--bg-base);
+  border-bottom: 1px solid var(--border-color-light);
+  padding: var(--space-8) 0;
+}
+.title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-1);
+}
+.count { color: var(--text-muted); font-size: var(--font-size-sm); }

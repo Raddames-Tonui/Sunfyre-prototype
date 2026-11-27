@@ -1,0 +1,647 @@
+{
+  "categories": [
+    {
+      "id": "all",
+      "label": "All Products"
+    },
+    {
+      "id": "fragrances",
+      "label": "Fragrances"
+    },
+    {
+      "id": "whisky",
+      "label": "Whisky & Spirits"
+    },
+    {
+      "id": "watches",
+      "label": "Watches"
+    },
+    {
+      "id": "jewellery",
+      "label": "Jewellery"
+    },
+    {
+      "id": "bags",
+      "label": "Bags"
+    },
+    {
+      "id": "tech",
+      "label": "Technology"
+    },
+    {
+      "id": "fashion",
+      "label": "Fashion"
+    },
+    {
+      "id": "gifts",
+      "label": "Home & Gifts"
+    }
+  ],
+  "announcement": {
+    "id": "ann1",
+    "message": "\u2708\ufe0f  10% off online when you reserve before your flight \u2014 use code RESERVE10",
+    "link": "/shop",
+    "linkLabel": "Shop Now",
+    "active": true
+  },
+  "products": [
+    {
+      "id": "p001",
+      "name": "Absolu Aventus Eau de Parfum",
+      "brand": "Creed",
+      "category": "fragrances",
+      "retailer": "World Duty Free",
+      "price": 273.6,
+      "originalPrice": 304.0,
+      "currency": "GBP",
+      "discount": 10,
+      "size": "100ml",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7Eg-20o5eLA9PsBEHePtL99D4STLMddgX_MpV5KwQH1w5_sjronBjHJ0&s=10",
+      "images": [
+        "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=80",
+        "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=80",
+        "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=80"
+      ],
+      "description": "Experience the extraordinary Absolu Aventus from The House of Creed. A masterful blend that opens with crisp pineapple and blackcurrant before revealing a heart of birch, jasmine, and patchouli.",
+      "tags": [
+        "new-in",
+        "bestseller"
+      ],
+      "inStock": true,
+      "featured": true,
+      "collectOnly": false,
+      "rewardsPoints": 274,
+      "variantGroups": [
+        {
+          "name": "Size",
+          "type": "size",
+          "variants": [
+            {
+              "id": "v1",
+              "label": "50ml",
+              "value": "50ml",
+              "price": 189.0,
+              "inStock": true
+            },
+            {
+              "id": "v2",
+              "label": "100ml",
+              "value": "100ml",
+              "price": 273.6,
+              "inStock": true
+            },
+            {
+              "id": "v3",
+              "label": "200ml",
+              "value": "200ml",
+              "price": 420.0,
+              "inStock": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p002",
+      "name": "Bleu de Chanel Eau de Parfum",
+      "brand": "Chanel",
+      "category": "fragrances",
+      "retailer": "World Duty Free",
+      "price": 112.5,
+      "originalPrice": 125.0,
+      "currency": "GBP",
+      "discount": 10,
+      "size": "100ml",
+      "image": "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=600&q=80",
+        "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600&q=80"
+      ],
+      "description": "An ode to masculine freedom expressed in an aromatic-woody fragrance with a rich, sensual trail. A cologne that defies convention and refuses to be defined.",
+      "tags": [
+        "bestseller"
+      ],
+      "inStock": true,
+      "featured": true,
+      "collectOnly": false,
+      "rewardsPoints": 113,
+      "variantGroups": [
+        {
+          "name": "Size",
+          "type": "size",
+          "variants": [
+            {
+              "id": "v1",
+              "label": "50ml",
+              "value": "50ml",
+              "price": 72.0,
+              "inStock": true
+            },
+            {
+              "id": "v2",
+              "label": "100ml",
+              "value": "100ml",
+              "price": 112.5,
+              "inStock": true
+            },
+            {
+              "id": "v3",
+              "label": "150ml",
+              "value": "150ml",
+              "price": 145.0,
+              "inStock": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p003",
+      "name": "Double Double 20 Year Old",
+      "brand": "Dewar's",
+      "category": "whisky",
+      "retailer": "World Duty Free",
+      "price": 80.09,
+      "originalPrice": 89.0,
+      "currency": "GBP",
+      "discount": 10,
+      "size": "700ml",
+      "image": "https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=600&q=80"
+      ],
+      "description": "A superior blended Scotch whisky twice-aged for exceptional smoothness and rich flavour.",
+      "tags": [
+        "new-in"
+      ],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": true,
+      "rewardsPoints": 80
+    },
+    {
+      "id": "p004",
+      "name": "12 Years Old Madeira Cask Trx",
+      "brand": "Aberfeldy",
+      "category": "whisky",
+      "retailer": "Harding's",
+      "price": 44.09,
+      "originalPrice": 49.0,
+      "currency": "GBP",
+      "discount": 10,
+      "size": "700ml",
+      "image": "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80"
+      ],
+      "description": "A Highland single malt finished in rare Madeira wine casks, delivering rich fruit and honeyed notes.",
+      "tags": [
+        "new-in",
+        "limited"
+      ],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": true,
+      "rewardsPoints": 44
+    },
+    {
+      "id": "p005",
+      "name": "18 Year Old Blended Scotch",
+      "brand": "Chivas Regal",
+      "category": "whisky",
+      "retailer": "Harding's",
+      "price": 72.98,
+      "originalPrice": 101.41,
+      "currency": "GBP",
+      "discount": 28,
+      "size": "700ml",
+      "image": "https://images.unsplash.com/photo-1498429089284-41f8cf3ffd39?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1498429089284-41f8cf3ffd39?w=600&q=80"
+      ],
+      "description": "Crafted with exceptionally rare whiskies aged for at least 18 years, offering unrivalled depth and complexity.",
+      "tags": [
+        "new-in",
+        "bestseller"
+      ],
+      "inStock": true,
+      "featured": true,
+      "collectOnly": true,
+      "rewardsPoints": 73
+    },
+    {
+      "id": "p008",
+      "name": "N\u00b05 Eau de Parfum",
+      "brand": "Chanel",
+      "category": "fragrances",
+      "retailer": "World Duty Free",
+      "price": 103.5,
+      "originalPrice": 115.0,
+      "currency": "GBP",
+      "discount": 10,
+      "size": "100ml",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2uzUuWw6k99Bt3ojBFUEBXkkdmBN0iV5nyEf_qZhLHJXHBZY9CIQgGdk&s=10",
+      "images": [
+        "https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600&q=80"
+      ],
+      "description": "The first abstract fragrance for women. An iconic aldehydic floral with notes of ylang-ylang, rose, jasmine, and iris.",
+      "tags": [
+        "bestseller",
+        "iconic"
+      ],
+      "inStock": true,
+      "featured": true,
+      "collectOnly": false,
+      "rewardsPoints": 104,
+      "variantGroups": [
+        {
+          "name": "Size",
+          "type": "size",
+          "variants": [
+            {
+              "id": "v1",
+              "label": "35ml",
+              "value": "35ml",
+              "price": 68.0,
+              "inStock": true
+            },
+            {
+              "id": "v2",
+              "label": "75ml",
+              "value": "75ml",
+              "price": 92.0,
+              "inStock": true
+            },
+            {
+              "id": "v3",
+              "label": "100ml",
+              "value": "100ml",
+              "price": 103.5,
+              "inStock": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p009",
+      "name": "Sauvage Eau de Parfum",
+      "brand": "Dior",
+      "category": "fragrances",
+      "retailer": "World Duty Free",
+      "price": 98.1,
+      "originalPrice": 109.0,
+      "currency": "GBP",
+      "discount": 10,
+      "size": "100ml",
+      "image": "https://images.unsplash.com/photo-1615529162924-f8605388461d?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1615529162924-f8605388461d?w=600&q=80"
+      ],
+      "description": "A radically fresh composition. Pepper brightened by bergamot creates a trail of raw power and elegance.",
+      "tags": [
+        "bestseller"
+      ],
+      "inStock": true,
+      "featured": true,
+      "collectOnly": false,
+      "rewardsPoints": 98
+    },
+    {
+      "id": "p010",
+      "name": "Submariner Date Oyster Perpetual",
+      "brand": "Rolex",
+      "category": "watches",
+      "retailer": "Watches of Switzerland",
+      "price": 9450.0,
+      "originalPrice": 9450.0,
+      "currency": "GBP",
+      "discount": 0,
+      "size": "41mm",
+      "image": "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80",
+        "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&q=80"
+      ],
+      "description": "The reference among divers watches since 1953. Waterproof to 300 metres with a rotatable ceramic bezel.",
+      "tags": [
+        "exclusive"
+      ],
+      "inStock": true,
+      "featured": true,
+      "collectOnly": true,
+      "rewardsPoints": 9450,
+      "variantGroups": [
+        {
+          "name": "Color",
+          "type": "color",
+          "variants": [
+            {
+              "id": "v1",
+              "label": "Black",
+              "value": "Black",
+              "inStock": true
+            },
+            {
+              "id": "v2",
+              "label": "Blue",
+              "value": "Blue",
+              "inStock": true
+            },
+            {
+              "id": "v3",
+              "label": "Green",
+              "value": "Green",
+              "inStock": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p011",
+      "name": "Seamaster Aqua Terra",
+      "brand": "Omega",
+      "category": "watches",
+      "retailer": "Watches of Switzerland",
+      "price": 4950.0,
+      "originalPrice": 4950.0,
+      "currency": "GBP",
+      "discount": 0,
+      "size": "38mm",
+      "image": "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&q=80"
+      ],
+      "description": "Combining precision Swiss chronometer accuracy with timeless luxury aesthetics.",
+      "tags": [],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": true,
+      "rewardsPoints": 4950
+    },
+    {
+      "id": "p012",
+      "name": "Classic Monogram Speedy 30",
+      "brand": "Louis Vuitton",
+      "category": "bags",
+      "retailer": "World Duty Free",
+      "price": 1240.0,
+      "originalPrice": 1240.0,
+      "currency": "GBP",
+      "discount": 0,
+      "size": "30cm",
+      "image": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80"
+      ],
+      "description": "The iconic Speedy crafted from legendary Monogram canvas with double zip closure and polished brass hardware.",
+      "tags": [
+        "bestseller",
+        "iconic"
+      ],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": true,
+      "rewardsPoints": 1240
+    },
+    {
+      "id": "p013",
+      "name": "Mini GG Marmont Shoulder Bag",
+      "brand": "Gucci",
+      "category": "bags",
+      "retailer": "World Duty Free",
+      "price": 890.0,
+      "originalPrice": 890.0,
+      "currency": "GBP",
+      "discount": 0,
+      "size": "Mini",
+      "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&q=80"
+      ],
+      "description": "The GG Marmont mini shoulder bag with distinctive chevron design and oversized interlocking G.",
+      "tags": [],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": true,
+      "rewardsPoints": 890,
+      "variantGroups": [
+        {
+          "name": "Color",
+          "type": "color",
+          "variants": [
+            {
+              "id": "v1",
+              "label": "Black",
+              "value": "Black",
+              "inStock": true
+            },
+            {
+              "id": "v2",
+              "label": "Pink",
+              "value": "Pink",
+              "inStock": true
+            },
+            {
+              "id": "v3",
+              "label": "Ivory",
+              "value": "Ivory",
+              "inStock": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p014",
+      "name": "AirPods Pro 2nd Generation",
+      "brand": "Apple",
+      "category": "tech",
+      "retailer": "iStore",
+      "price": 229.0,
+      "originalPrice": 229.0,
+      "currency": "GBP",
+      "discount": 0,
+      "size": "Standard",
+      "image": "https://images.unsplash.com/photo-1606741965509-717b23dee8de?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1606741965509-717b23dee8de?w=600&q=80"
+      ],
+      "description": "Active Noise Cancellation and Personalised Spatial Audio powered by the H2 chip.",
+      "tags": [],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": false,
+      "rewardsPoints": 229
+    },
+    {
+      "id": "p015",
+      "name": "Air Jordan 1 High OG",
+      "brand": "Nike",
+      "category": "fashion",
+      "retailer": "World Duty Free",
+      "price": 165.0,
+      "originalPrice": 165.0,
+      "currency": "GBP",
+      "discount": 0,
+      "size": "UK 9",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
+        "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80",
+        "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80"
+      ],
+      "description": "The shoe that started it all. The Air Jordan 1 High OG in premium leather with the iconic Wings logo and Air-Sole unit for superior cushioning.",
+      "tags": [
+        "new-in",
+        "exclusive"
+      ],
+      "inStock": true,
+      "featured": true,
+      "collectOnly": false,
+      "rewardsPoints": 165,
+      "variantGroups": [
+        {
+          "name": "Size",
+          "type": "size",
+          "variants": [
+            {
+              "id": "v1",
+              "label": "UK 6",
+              "value": "UK 6",
+              "inStock": true
+            },
+            {
+              "id": "v2",
+              "label": "UK 7",
+              "value": "UK 7",
+              "inStock": true
+            },
+            {
+              "id": "v3",
+              "label": "UK 8",
+              "value": "UK 8",
+              "inStock": true
+            },
+            {
+              "id": "v4",
+              "label": "UK 9",
+              "value": "UK 9",
+              "inStock": true
+            },
+            {
+              "id": "v5",
+              "label": "UK 10",
+              "value": "UK 10",
+              "inStock": false
+            },
+            {
+              "id": "v6",
+              "label": "UK 11",
+              "value": "UK 11",
+              "inStock": true
+            }
+          ]
+        },
+        {
+          "name": "Color",
+          "type": "color",
+          "variants": [
+            {
+              "id": "c1",
+              "label": "Black/Red",
+              "value": "Black/Red",
+              "inStock": true,
+              "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"
+            },
+            {
+              "id": "c2",
+              "label": "White/Royal",
+              "value": "White/Royal",
+              "inStock": true,
+              "image": "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80"
+            },
+            {
+              "id": "c3",
+              "label": "Bred Toe",
+              "value": "Bred Toe",
+              "inStock": false,
+              "image": "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p016",
+      "name": "Scottish Heather Honey Gift Set",
+      "brand": "Heathrow Exclusive",
+      "category": "gifts",
+      "retailer": "Heathrow",
+      "price": 28.0,
+      "originalPrice": 28.0,
+      "currency": "GBP",
+      "discount": 0,
+      "size": "3-piece",
+      "image": "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80"
+      ],
+      "description": "An exclusive Heathrow gift set featuring three premium Scottish heather honeys.",
+      "tags": [
+        "exclusive"
+      ],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": false,
+      "rewardsPoints": 28
+    },
+    {
+      "id": "p017",
+      "name": "Hammered Silver Cufflinks",
+      "brand": "Tiffany & Co",
+      "category": "jewellery",
+      "retailer": "Tiffany & Co",
+      "price": 295.0,
+      "originalPrice": 295.0,
+      "currency": "GBP",
+      "discount": 0,
+      "size": "Standard",
+      "image": "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&q=80"
+      ],
+      "description": "Sterling silver cufflinks with a hammered texture. A timeless accessory for any formal occasion.",
+      "tags": [
+        "bestseller"
+      ],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": true,
+      "rewardsPoints": 295
+    },
+    {
+      "id": "p018",
+      "name": "La Vie Est Belle Intens\u00e9ment",
+      "brand": "Lanc\u00f4me",
+      "category": "fragrances",
+      "retailer": "World Duty Free",
+      "price": 76.5,
+      "originalPrice": 85.0,
+      "currency": "GBP",
+      "discount": 10,
+      "size": "75ml",
+      "image": "https://images.unsplash.com/photo-1619994403073-2cec844b8e63?w=600&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1619994403073-2cec844b8e63?w=600&q=80"
+      ],
+      "description": "Built around a rich iris gourmand heart, enveloped in warm sandalwood and intense patchouli.",
+      "tags": [],
+      "inStock": true,
+      "featured": false,
+      "collectOnly": false,
+      "rewardsPoints": 77
+    }
+  ]
+}

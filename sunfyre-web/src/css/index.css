@@ -1,0 +1,240 @@
+@import url(./variables.css);
+@import url('./fonts.css');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+/** { outline: 1px solid red; }*/
+
+html, body {
+  font-size: 16px;
+  height: 100%;
+}
+
+body {
+  font-family: "Noto Sans", system-ui, sans-serif;
+  background: var(--bg-default-300);
+  color: var(--text-default);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide on narrow viewports - used by the navbar brand label so the
+   hamburger + icons always have room without wrapping. */
+.responsive-hide {
+  display: inline;
+}
+@media (max-width: 480px) {
+  .responsive-hide { display: none; }
+}
+
+h1, h2, h3, h4, button {
+  font-family: inherit;
+  font-weight: 600;
+}
+
+#root {
+  min-height: 100dvh;
+}
+
+a {
+  color: var(--text-blue);
+}
+
+/* Anchors styled as buttons keep their own color and have no underline */
+a.navbar-icon-btn,
+a.sidebar-item,
+a.btn-primary,
+a.btn-outline,
+a.btn-danger,
+a.btn-ghost {
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: var(--font-size-md);
+  color: var(--text-default);
+}
+
+/* ---------------------------------------------------------------
+   ACCESSIBILITY: focus visibility
+   Never remove outline without providing an equally visible replacement.
+   :focus-visible only shows the ring for keyboard/AT users, not mouse
+   clicks, so it never looks "broken" for pointer users while still being
+   fully present for keyboard navigation.
+------------------------------------------------------------------ */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+/* ---------------------------------------------------------------
+   ACCESSIBILITY: skip link
+------------------------------------------------------------------ */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--primary-700);
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  z-index: 10000;
+  border-radius: 0 0 var(--border-radius-md) 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ---------------------------------------------------------------
+   ACCESSIBILITY: visually-hidden but screen-reader-available
+------------------------------------------------------------------ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------------------------------------------------------------
+   ACCESSIBILITY: reduced motion
+   Disables shimmer/transition animation for users who requested it
+   at the OS level. Functionality is unaffected - only motion stops.
+------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------
+   MINIMUM TAP TARGETS
+   Any element carrying this class guarantees the 44x44px minimum
+   interactive area required by WCAG 2.5.5, even if its visual content
+   (an icon) is smaller.
+------------------------------------------------------------------ */
+.tap-target {
+  min-width: var(--min-tap-target);
+  min-height: var(--min-tap-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------------------------------------------------------------
+   PRIVACY BLUR
+   Applied to any element carrying data-sensitive="true" when the tab
+   loses focus/visibility (see PrivacyGuardProvider). Protects balances
+   and account numbers from shoulder-surfing when switching apps/tabs.
+------------------------------------------------------------------ */
+[data-privacy-active="true"] [data-sensitive="true"] {
+  filter: blur(6px);
+  user-select: none;
+  transition: filter 0.15s ease;
+}
+
+/* ---------------------------------------------------------------
+   Common buttons
+------------------------------------------------------------------ */
+.btn-primary,
+.btn-outline,
+.btn-danger,
+.btn-ghost {
+  min-height: var(--min-tap-target);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: filter 0.15s ease, background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary {
+  background: var(--primary-500);
+  color: #ffffff;
+}
+.btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--primary-500);
+  color: var(--text-default);
+}
+.btn-outline:hover:not(:disabled) { background: var(--primary-50); }
+
+.btn-danger {
+  background: var(--accent-600);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-default);
+}
+.btn-ghost:hover { background: var(--bg-row-hover); }
+
+.text-muted { color: var(--text-muted); }
+.text-error { color: var(--accent-600); font-size: var(--font-size-sm); }
+
+/* Scrollbar (kept minimal, not vendor-locked to a single browser) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+
+/* Scrollbar arrow buttons (up / down), as in the reference system */
+::-webkit-scrollbar-button:single-button {
+  background-color: var(--bg-default-100);
+  display: block;
+  background-size: 10px;
+  background-repeat: no-repeat;
+}
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
+  height: 12px;
+  background-position: center bottom;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' fill='rgb(154, 154, 154)'><polygon points='50,0 0,100 100,100'/></svg>");
+}
+
+::-webkit-scrollbar-button:single-button:vertical:increment {
+  height: 12px;
+  background-position: center top;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' fill='rgb(154, 154, 154)'><polygon points='0,0 100,0 50,100'/></svg>");
+}
+
+::-webkit-scrollbar-button:single-button:hover {
+  background-color: var(--bg-default-100);
+}
+

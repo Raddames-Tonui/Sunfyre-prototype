@@ -1,0 +1,502 @@
+@import url(./variables.css);
+
+/* ------------------------------------------------------------------
+   AUTH SCREENS: centered card on a themed backdrop.
+   Light/dark is driven by [data-theme="dark"] on <html>.
+
+   Dark mode: the global --primary-* tokens are grays, so the blue text
+   (logo, links, Refresh, focus) uses a dedicated purple scale instead.
+   Backgrounds are unchanged.
+------------------------------------------------------------------ */
+
+.auth-screen {
+  --auth-accent: var(--accent-600);
+  --auth-accent-hover: var(--accent-700);
+  --auth-danger: var(--accent-600);
+  --auth-on-accent: #ffffff;
+  --auth-link: var(--primary-600);
+  --auth-btn-bg: var(--primary-600);
+  --auth-btn-bg-hover: var(--primary-700);
+  --auth-focus-ring: var(--primary-500);
+  --auth-card: var(--bg-default-50);
+  --auth-field-bg: var(--bg-default-100);
+  --auth-field-border: var(--border-color);
+  --auth-field-border-focus: var(--primary-600);
+  --auth-card-shadow: var(--shadow-lg);
+  --auth-bg: linear-gradient(105deg, var(--primary-800) 0%, var(--primary-700) 55%, var(--primary-800) 100%);
+  --auth-floor: rgba(255, 255, 255, 0.08);
+
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem max(1rem, env(safe-area-inset-right)) max(2rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: var(--auth-bg);
+  color: var(--text-default);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .auth-screen {
+  --auth-accent: var(--accent-500);
+  --auth-accent-hover: var(--accent-600);
+  --auth-on-accent: #ffffff;
+
+  --auth-link: var(--auth-primary-200);
+  --auth-field-border-focus: var(--auth-primary-300);
+  --auth-focus-ring: var(--auth-primary-300);
+
+  --auth-btn-bg: var(--primary-500);
+  --auth-btn-bg-hover: var(--primary-600);
+  --auth-field-bg: var(--bg-default-50);
+  --auth-field-border: var(--border-color-dark);
+  --auth-bg: linear-gradient(105deg, var(--bg-default-100) 0%, var(--bg-default-100) 100%);
+  --auth-floor: rgba(255, 255, 255, 0.05);
+}
+
+/* Diagonal "floor" band behind the card */
+.auth-screen::before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 0;
+  height: 32%;
+  background: var(--auth-floor);
+  transform: skewY(-5deg);
+  transform-origin: bottom right;
+  pointer-events: none;
+}
+
+/* ---------------- Toolbar (language + theme) ---------------- */
+
+.auth-toolbar {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 5;
+}
+
+.auth-lang-select,
+.auth-theme-btn {
+  min-height: 40px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--border-radius-default);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.auth-lang-select {
+  padding: 0 0.6rem;
+  font-size: var(--font-size-sm);
+}
+.auth-lang-select option { color: #111; background: #fff; }
+
+.auth-theme-btn {
+  min-width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-theme-btn:hover,
+.auth-lang-select:hover { background: rgba(255, 255, 255, 0.24); }
+
+.auth-theme-btn:focus-visible,
+.auth-lang-select:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------------- Card ---------------- */
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 26.25rem;
+  background: var(--auth-card);
+  color: var(--text-default);
+  padding: 1.5rem 1.5rem 1.75rem;
+  border-radius: var(--border-radius-default);
+  box-shadow: var(--auth-card-shadow);
+}
+
+.auth-logo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--auth-link);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+
+.auth-card h1 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.auth-form { 
+  display: flex; 
+  flex-direction: column; 
+}
+
+/* ---------------- Fields ---------------- */
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.auth-field > span {
+  font-size: var(--font-size-md);
+  color: var(--text-secondary-700);
+  font-weight: 500;
+}
+
+.auth-field small {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.auth-field input:not([type="checkbox"]),
+.auth-field select {
+  width: 100%;
+  min-height: var(--min-tap-target);
+  padding: 0.45rem;
+  background: var(--auth-field-bg);
+  border: 1px solid var(--auth-field-border);
+  border-radius: var(--border-radius-default);
+  color: var(--text-default);
+  /* 16px minimum stops iOS Safari zooming the page on focus */
+  font-size: max(1rem, var(--font-size-sm));
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-field input:focus-visible,
+.auth-field select:focus-visible {
+  outline: none;
+  border-color: var(--auth-field-border-focus);
+  box-shadow: 0 0 0 1px var(--auth-field-border-focus);
+}
+
+.auth-field input::placeholder { color: var(--text-placeholder); }
+
+/* Browser autofill: keep the field on-theme instead of light blue */
+.auth-field input:-webkit-autofill,
+.auth-field input:-webkit-autofill:hover,
+.auth-field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-default);
+  caret-color: var(--text-default);
+  -webkit-box-shadow: 0 0 0 1000px var(--auth-field-bg) inset;
+  box-shadow: 0 0 0 1000px var(--auth-field-bg) inset;
+  transition: background-color 9999s ease-out 0s;
+}
+
+.auth-field-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+}
+.auth-field-inline input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+  accent-color: var(--auth-link);
+}
+.auth-field-inline > span {
+  font-weight: 400;
+  color: var(--text-default);
+}
+
+/* Password field with show/hide button */
+.auth-password-wrap {
+  position: relative;
+  display: flex;
+}
+
+.auth-password-wrap input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 2.75rem !important;
+}
+
+.auth-eye {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  min-width: var(--min-tap-target);
+  cursor: pointer;
+}
+.auth-eye:hover { color: var(--text-default); }
+.auth-eye:focus-visible {
+  outline: 2px solid var(--auth-focus-ring);
+  outline-offset: -2px;
+}
+
+/* Captcha */
+.auth-captcha-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.auth-captcha-display {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 10rem;
+  height: var(--min-tap-target);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--auth-field-bg);
+  border: 1px solid var(--auth-field-border);
+  border-radius: var(--border-radius-default);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  object-fit: contain;
+  user-select: none;
+}
+
+.auth-captcha-refresh {
+  flex: 0 0 auto;
+  min-height: var(--min-tap-target);
+  padding: 0 0.9rem;
+  background: transparent;
+  border: 1px solid var(--auth-field-border);
+  border-radius: var(--border-radius-default);
+  color: var(--auth-link);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.auth-captcha-refresh:hover { background: var(--bg-row-hover); }
+.auth-captcha-refresh:focus-visible {
+  outline: 2px solid var(--auth-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------------- Error states ---------------- */
+
+/* Red border on fields that have a problem (login sets aria-invalid per field) */
+.auth-field input[aria-invalid="true"],
+.auth-field select[aria-invalid="true"] {
+  border-color: var(--auth-danger);
+}
+.auth-field input[aria-invalid="true"]:focus-visible,
+.auth-field select[aria-invalid="true"]:focus-visible {
+  border-color: var(--auth-danger);
+  box-shadow: 0 0 0 1px var(--auth-danger);
+}
+
+/* Other auth pages show one form-level error and don't set aria-invalid per field,
+   so when an error appears there, all of that form's inputs turn red. */
+.auth-form:not(:has([aria-invalid="true"])):has(.text-error) .auth-field input:not([type="checkbox"]) {
+  border-color: var(--auth-danger);
+}
+
+.auth-card .text-error {
+  margin: 0 0 0.75rem;
+  color: var(--auth-danger);
+  font-size: var(--font-size-md);
+  line-height: 1.4;
+}
+
+/* ---------------- Links ---------------- */
+
+.auth-forgot-link,
+.auth-arrow-link,
+.auth-back-link {
+  color: var(--auth-link);
+  font-weight: 600;
+  font-size: var(--font-size-md);
+  text-decoration: none;
+}
+.auth-forgot-link:hover,
+.auth-arrow-link:hover,
+.auth-back-link:hover { text-decoration: underline; }
+
+.auth-forgot-link:focus-visible,
+.auth-arrow-link:focus-visible,
+.auth-back-link:focus-visible {
+  outline: 2px solid var(--auth-focus-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.auth-forgot-link,
+.auth-arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+/* .auth-arrow-link::after { content: "\2192"; font-size: 1.1rem; line-height: 1; } */
+
+.auth-forgot-link {
+  margin: 0.25rem 0 1rem;
+  align-self: flex-start;
+}
+
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------------- Buttons (full width, arrow on the right) ---------------- */
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.auth-actions .btn-primary,
+.auth-actions .btn-outline {
+  width: 100%;
+  min-height: var(--min-tap-target);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1rem;
+  border-radius: var(--border-radius-default);
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-actions .btn-primary {
+  background: var(--auth-btn-bg);
+  color: var(--auth-on-accent);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-md);
+}
+.auth-actions .btn-primary:hover:not(:disabled) {
+  background: var(--auth-btn-bg-hover);
+  color: var(--auth-on-accent);
+  filter: none;
+}
+.auth-actions .btn-primary:focus-visible {
+  outline: 3px solid var(--auth-focus-ring);
+  outline-offset: 2px;
+}
+.auth-actions .btn-primary:disabled {
+  background: var(--auth-btn-bg);
+  color: var(--auth-on-accent);
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.auth-actions .btn-primary::after {
+  content: "\2192";
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.auth-actions .btn-outline {
+  background: transparent;
+  border: 1px solid var(--auth-link);
+  color: var(--auth-link);
+}
+.auth-actions .btn-outline:hover:not(:disabled) { background: var(--bg-row-hover); }
+.auth-actions .btn-outline:focus-visible {
+  outline: 3px solid var(--auth-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ---------------- Footer inside card ---------------- */
+
+.auth-footer { margin-top: 1.25rem; font-size: var(--font-size-md); }
+.auth-footer p { font-weight: 600; margin-bottom: 0.2rem; }
+
+/* ---------------- Misc ---------------- */
+
+.mock-auth-banner {
+  background: var(--warning-100);
+  color: var(--warning-700);
+  border: 1px solid var(--warning-500);
+  border-radius: var(--border-radius-md);
+  padding: 0.75rem 1rem;
+  font-size: var(--font-size-sm);
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+.error-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  text-align: center;
+}
+.error-svg { width: 64px; height: 64px; color: var(--accent-500); }
+.error-title { font-size: 1.4rem; }
+.error-message { color: var(--text-muted); max-width: 420px; }
+
+/* ---------------- Responsive ---------------- */
+
+/* Phones */
+@media (max-width: 480px) {
+  .auth-screen { padding-top: 4.5rem; align-items: flex-start; }
+  .auth-card { padding: 1.25rem 1rem 1.5rem; }
+  .auth-logo { font-size: 1.5rem; margin-bottom: 1rem; }
+  .auth-card h1 { font-size: 1.25rem; }
+}
+
+/* Very narrow phones: let captcha code and Refresh stack */
+@media (max-width: 340px) {
+  .auth-captcha-row { flex-wrap: wrap; }
+  .auth-captcha-display { max-width: none; flex-basis: 100%; }
+  .auth-captcha-refresh { width: 100%; }
+}
+
+/* Landscape phones / short viewports: don't vertically center a tall card */
+@media (max-height: 640px) {
+  .auth-screen { align-items: flex-start; padding-top: 4rem; }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+  .auth-card { padding: 2rem 2rem 2.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-screen *,
+  .auth-screen *::before,
+  .auth-screen *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,257 @@
+[data-theme="dark"] {
+    --bg-workspace: var(--bg-default-300);
+}
+
+/* ------------------ PAGE HEADER (sub-navbar) ------------------
+   Extends the .page-header block in layout.css.
+   Left:  breadcrumb or title
+   Right: actions, tabs (large screens), tab menu button (mobile) */
+
+.page-header__top {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.page-header__title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* -------- Breadcrumbs -------- */
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 0;
+}
+
+.breadcrumb-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: "Noto Sans", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary-700);
+    text-transform: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.breadcrumb-link:hover { text-decoration: underline; }
+
+.breadcrumb-separator {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-secondary-700);
+    user-select: none;
+}
+
+.breadcrumb-current {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary-700);
+    white-space: nowrap;
+}
+
+/* -------- Right side -------- */
+.page-header__right {
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.page-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* -------- Tabs (large screens) -------- */
+.page-tabs {
+    display: flex;
+    align-items: stretch;
+    align-self: stretch;
+    gap: 0.25rem;
+}
+
+.page-tab {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;               /* underline sits on top of the header border */
+    padding: 0 0.85rem;
+    font-size: var(--font-size-lg);
+    font-weight: 500;
+    color: var(--text-secondary-700);
+    text-transform: inherit;
+    white-space: nowrap;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+.page-tab:hover { border-bottom-color: var(--border-color); }
+.page-tab.active {
+    color: var(--primary-700);
+    border-bottom-color: var(--primary-700);
+}
+
+/* Menu button: only on mobile */
+.page-tabs-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-default);
+    min-width: var(--min-tap-target);
+    min-height: var(--min-tap-target);
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius-sm);
+}
+.page-tabs-menu-btn:hover { background: var(--bg-row-hover); }
+
+@media (max-width: 1024px) {
+    .page-tabs { display: none; }
+    .page-tabs-menu-btn { display: flex; }
+}
+
+/* -------- Mobile tab panel -------- */
+.mobile-overlay {
+    position: fixed;
+    inset: 0;
+    top: var(--navbar-height);
+    background: rgba(0, 0, 0, 0.35);
+    z-index: var(--z-drawer-overlay);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+            opacity var(--panel-duration) var(--panel-ease),
+            visibility 0s linear var(--panel-duration);
+}
+.mobile-overlay.open {
+    opacity: 1;
+    visibility: visible;
+    transition:
+            opacity var(--panel-duration) var(--panel-ease),
+            visibility 0s linear 0s;
+}
+
+.mobile-tabs {
+    position: fixed;
+    top: var(--navbar-height);
+    right: 0;
+    bottom: 0;
+    width: min(80vw, 280px);
+    background: var(--bg-default-100);
+    box-shadow: var(--shadow-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+    z-index: var(--z-drawer);
+    transform: translateX(100%);
+    visibility: hidden;
+    will-change: transform;
+    transition:
+            transform var(--panel-duration) var(--panel-ease),
+            visibility 0s linear var(--panel-duration);
+}
+.mobile-tabs.open {
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+            transform var(--panel-duration) var(--panel-ease),
+            visibility 0s linear 0s;
+}
+
+/* The mobile panel never exists on large screens */
+@media (min-width: 1025px) {
+    .mobile-tabs,
+    .mobile-overlay { display: none; }
+}
+
+.mobile-tabs__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5em;
+}
+
+.mobile-tabs__title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+}
+
+.mobile-tabs__close {
+    background: none;
+    border: none;
+    color: var(--text-default);
+    cursor: pointer;
+    min-width: var(--min-tap-target);
+    min-height: var(--min-tap-target);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-tab {
+    background: none;
+    padding: 0.75em;
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius-default);
+    color: var(--gray-700);
+}
+.mobile-tab:hover {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-400);
+}
+.mobile-tab.active {
+    background: var(--gray-100);
+    border: 1px solid var(--gray-400);
+    color: var(--gray-800);
+    font-weight: 600;
+}
+
+/* ------------------ WORKSPACE (sky-blue area) ------------------
+   Everything below the page header goes inside .page-body.
+   .newDataTable-section is the same spacing, kept for your table pages. */
+
+.page-body,
+.newDataTable-section {
+    padding: var(--space-sm);
+}
+
+/* White surface for forms and detail pages (like Company Information) */
+.page-card {
+    background: var(--bg-default-100);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: var(--space-xl);
+}
+
+
+/* Page that fills the workspace: header on top, content takes the rest */
+.page-fill {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Sky-blue workspace area under the header, holds a table */
+.table-page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xs);
+}

@@ -1,0 +1,17 @@
+.orders-list { display: flex; flex-direction: column; gap: var(--space-5); }
+.orders-empty { text-align: center; padding: var(--space-16) 0; color: var(--color-grey-500); }
+.orders-empty h2 { font-size: var(--text-xl); color: var(--color-grey-700); margin-bottom: var(--space-2); }
+.order-card { background: var(--color-white); border: 1px solid var(--color-grey-100); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-card); }
+.order-card__header { display: flex; justify-content: space-between; align-items: flex-start; padding: var(--space-5) var(--space-6); border-bottom: 1px solid var(--color-grey-100); background: var(--color-grey-50); }
+.order-card__number { font-size: var(--text-md); font-weight: var(--weight-bold); color: var(--color-grey-900); }
+.order-card__date { font-size: var(--text-xs); color: var(--color-grey-400); margin-top: 2px; }
+.order-card__right { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-2); }
+.order-card__status { font-size: var(--text-xs); font-weight: var(--weight-bold); letter-spacing: var(--tracking-wide); text-transform: uppercase; padding: 3px 10px; border-radius: var(--radius-full); }
+.order-card__total { font-size: var(--text-lg); font-weight: var(--weight-bold); color: var(--color-brand-purple); }
+.order-card__items { padding: var(--space-5) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); }
+.order-card__item { display: flex; gap: var(--space-4); align-items: flex-start; }
+.order-card__item-img { width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius-md); background: var(--color-grey-50); flex-shrink: 0; border: 1px solid var(--color-grey-100); }
+.order-card__item-brand { font-size: var(--text-xs); color: var(--color-grey-400); text-transform: uppercase; letter-spacing: var(--tracking-wide); }
+.order-card__item-name { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--color-grey-900); }
+.order-card__item-meta { font-size: var(--text-xs); color: var(--color-grey-500); margin-top: 2px; }
+.order-card__flight { padding: var(--space-3) var(--space-6); background: var(--color-brand-purple-faint); border-top: 1px solid var(--color-brand-purple-pale); font-size: var(--text-xs); color: var(--color-brand-purple); }

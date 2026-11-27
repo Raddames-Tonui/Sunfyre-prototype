@@ -1,0 +1,59 @@
+
+/* Regular */
+@font-face {
+    font-family: 'Noto Sans';
+    font-weight: 400;
+    font-style: normal;
+    src: url('/font/Noto_Sans/static/NotoSans-Regular.woff2') format('woff2');
+    font-display: swap;
+}
+
+/* Medium */
+@font-face {
+    font-family: 'Noto Sans';
+    font-weight: 500;
+    font-style: normal;
+    src: url('/font/Noto_Sans/static/NotoSans-Medium.woff2') format('woff2');
+    font-display: swap;
+}
+
+/* SemiBold */
+@font-face {
+    font-family: 'Noto Sans';
+    font-weight: 600;
+    font-style: normal;
+    src: url('/font/Noto_Sans/static/NotoSans-SemiBold.woff2') format('woff2');
+    font-display: swap;
+}
+
+
+
+/* ExtraBold Italic */
+@font-face {
+    font-family: 'Noto Sans';
+    font-weight: 800;
+    font-style: italic;
+    src: url('/font/Noto_Sans/static/NotoSans-ExtraBoldItalic.woff2') format('woff2');
+    font-display: swap;
+}
+
+
+
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-weight: 400;
+    font-style: normal;
+    src: url('/font/Jetbrains_Mono/JetBrainsMono-Regular.woff2') format('woff2');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    font-weight: 700;
+    font-style: normal;
+    src: url('/font/Jetbrains_Mono/JetBrainsMono-Bold.woff2') format('woff2');
+    font-display: swap;
+}
+
+

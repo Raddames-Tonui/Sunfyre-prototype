@@ -1,0 +1,146 @@
+/* ============================================
+   HEATHROW RESERVE & COLLECT — DESIGN TOKENS
+   ============================================ */
+
+:root {
+  /* - BRAND PALETTE - */
+  /*--color-brand-purple:       #4a1e6d;*/
+  /*--color-brand-purple-mid:   #6b3a8e;*/
+  /*--color-brand-purple-light: #9b6bbf;*/
+  /*--color-brand-purple-pale:  #ede8f5;*/
+  /*--color-brand-purple-faint: #f7f4fb;*/
+  /*--color-brand-accent:       #7c3aed;*/
+  /*--color-brand-gold:         #c9a84c;*/
+  /*--color-brand-gold-light:   #f0d98b;*/
+
+  --color-brand-purple: #73047b;
+  --color-brand-purple-mid: #7f2b88;
+  --color-brand-purple-light: #aa77d4;
+  --color-brand-purple-pale:  #ede8f5;
+  --color-brand-purple-faint: #f7f4fb;
+  --color-brand-accent: #d39ee2;
+  --color-brand-gold: #bd3c3c;
+  --color-brand-gold-light:   #f0d98b;
+
+
+  /*--primary-50: #fce9ff;*/
+  /*--primary-100: #ebc4ef;*/
+  /*--primary-200: #df9ee2;*/
+  /*--primary-300: #d277d4;*/
+  /*--primary-400: #c751c6;*/
+  /*--primary-500: #ae38a8;*/
+  /*--primary-600: #882b80;*/
+  /*--primary-700: #621d61;*/
+  /*--primary-800: #39103c;*/
+  /*--primary-900: #150318;*/
+
+
+
+    --primary-50: #ffe5ff;
+    --primary-100: #f3b5ff;
+    --primary-200: #e385fb;
+    --primary-300: #d154f7;
+    --primary-400: #be24f4;
+    --primary-500: #9d0ddb;
+    --primary-600: #7508ab;
+    --primary-700: #5b047b;
+    --primary-800: #3d014b;
+    --primary-900: #1a001d;
+
+
+  /* - NEUTRALS - */
+  --color-white:        #ffffff;
+  --color-off-white:    #fafafa;
+  --color-grey-50:      #f5f5f7;
+  --color-grey-100:     #ebebeb;
+  --color-grey-200:     #d8d8d8;
+  --color-grey-300:     #b0b0b0;
+  --color-grey-400:     #888888;
+  --color-grey-500:     #606060;
+  --color-grey-700:     #333333;
+  --color-grey-900:     #111111;
+
+  /* - SEMANTIC - */
+  --color-success:       #2d8a4e;
+  --color-success-light: #e8f5ee;
+  --color-error:         #c0392b;
+  --color-error-light:   #fdecea;
+  --color-warning:       #d97706;
+  --color-warning-light: #fef3c7;
+
+  /* - TYPOGRAPHY - */
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-body:    'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-md:   1.125rem;
+  --text-lg:   1.25rem;
+  --text-xl:   1.5rem;
+  --text-2xl:  1.875rem;
+  --text-3xl:  2.25rem;
+  --text-4xl:  3rem;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  --leading-tight:  1.2;
+  --leading-snug:   1.4;
+  --leading-normal: 1.6;
+
+  --tracking-tight:   -0.02em;
+  --tracking-normal:   0em;
+  --tracking-wide:     0.04em;
+  --tracking-wider:    0.08em;
+  --tracking-widest:   0.12em;
+
+  /* - SPACING - */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* - LAYOUT - */
+  --container-xl:   1280px;
+  --navbar-height:  64px;
+  --subnav-height:  48px;
+
+  /* - BORDER RADIUS - */
+  --radius-xs:   0px;
+  --radius-sm:   0px;
+  --radius-md:   0px;
+  --radius-lg:   0px;
+  --radius-xl:   0px;
+  --radius-full: 9999px;
+
+  /* - SHADOWS - */
+  --shadow-xs:   0 1px 2px rgba(0,0,0,0.05);
+  --shadow-sm:   0 2px 6px rgba(0,0,0,0.08);
+  --shadow-md:   0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg:   0 8px 32px rgba(0,0,0,0.12);
+  --shadow-card: 0 2px 8px rgba(74,30,109,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-card-hover: 0 8px 24px rgba(74,30,109,0.14), 0 2px 6px rgba(0,0,0,0.06);
+
+  /* - TRANSITIONS - */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout:  cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast:  120ms;
+  --duration-base:  200ms;
+  --duration-slow:  350ms;
+
+  /* - Z-INDEX - */
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-modal:    400;
+  --z-toast:    500;
+}

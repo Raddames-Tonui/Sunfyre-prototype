@@ -1,0 +1,184 @@
+/* File: src/pages/pdf-samples/pdf-samples.css */
+
+/* =====================================================================
+   PDF viewer sample page
+
+   Breakpoints
+     > 960px    three cards per row
+     <= 960px   two cards per row
+     <= 640px   one card per row, tighter spacing
+   ===================================================================== */
+
+.pdf-samples {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    color: var(--text-default);
+}
+
+.pdf-samples h2 {
+    margin: 0 0 6px;
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.pdf-samples p {
+    margin: 0;
+    max-width: 70ch;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.pdf-samples code {
+    padding: 1px 6px;
+    border-radius: var(--border-radius-md);
+    background: var(--bg-default-400);
+    font-size: 0.875em;
+}
+
+
+/* ---------------------------------------------------------------------
+   Intro and notes box
+   --------------------------------------------------------------------- */
+
+.pdf-samples__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.pdf-samples__notes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 520px;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.pdf-samples__notes textarea,
+.pdf-samples__form input {
+    padding: 8px 10px;
+    border: 1px solid var(--border-color-ligth);
+    border-radius: var(--border-radius-md);
+    background: var(--bg-default-100);
+    color: var(--text-default);
+    font: inherit;
+    font-size: 0.9375rem;
+}
+
+.pdf-samples__notes textarea:focus-visible,
+.pdf-samples__form input:focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 1px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Sample cards
+   --------------------------------------------------------------------- */
+
+.pdf-samples__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+}
+
+.pdf-sample-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: var(--space-md);
+    border: 1px solid var(--border-color-ligth);
+    border-radius: var(--border-radius-md);
+    background: var(--bg-default-100);
+}
+
+.pdf-sample-card__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.pdf-sample-card__text {
+    flex: 1;
+}
+
+.pdf-sample-card__button {
+    align-self: flex-start;
+    padding: 8px 16px;
+    border: 1px solid var(--primary-600);
+    border-radius: var(--border-radius-md);
+    background: var(--primary-600);
+    color: var(--text-inverted);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.pdf-sample-card__button:hover {
+    filter: brightness(1.08);
+}
+
+.pdf-sample-card__button:focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Own endpoint form
+   --------------------------------------------------------------------- */
+
+.pdf-samples__own {
+    padding-bottom: var(--space-lg);
+}
+
+.pdf-samples__form {
+    display: flex;
+    gap: var(--space-xs);
+    margin-top: var(--space-sm);
+    max-width: 620px;
+}
+
+.pdf-samples__form input {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------- */
+
+@media (max-width: 960px) {
+
+    .pdf-samples__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+
+    .pdf-samples {
+        padding: var(--space-xs);
+        gap: var(--space-md);
+    }
+
+    .pdf-samples__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pdf-samples__form {
+        flex-direction: column;
+    }
+
+    .pdf-samples__form .pdf-sample-card__button {
+        align-self: stretch;
+    }
+}

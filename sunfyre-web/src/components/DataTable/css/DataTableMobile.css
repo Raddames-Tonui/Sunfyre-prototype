@@ -1,0 +1,198 @@
+/*
+     priority 1 - always visible
+     priority 2 - hidden below 400px
+     priority 3 - hidden below 576px
+     priority 4 - hidden below 768px
+     priority 5 - hidden below 1024px
+ */
+
+/* All priorities visible by default */
+.ndt-th[data-priority],
+.ndt-td[data-priority] {
+    display: table-cell;
+}
+
+@media (max-width: 1024px) {
+    .ndt-th[data-priority="5"],
+    .ndt-td[data-priority="5"] {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .ndt-th[data-priority="4"],
+    .ndt-td[data-priority="4"],
+    .ndt-th[data-priority="5"],
+    .ndt-td[data-priority="5"] {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .ndt-th[data-priority="3"],
+    .ndt-td[data-priority="3"],
+    .ndt-th[data-priority="4"],
+    .ndt-td[data-priority="4"],
+    .ndt-th[data-priority="5"],
+    .ndt-td[data-priority="5"] {
+        display: none;
+    }
+}
+
+@media (max-width: 400px) {
+    .ndt-th[data-priority="2"],
+    .ndt-td[data-priority="2"],
+    .ndt-th[data-priority="3"],
+    .ndt-td[data-priority="3"],
+    .ndt-th[data-priority="4"],
+    .ndt-td[data-priority="4"],
+    .ndt-th[data-priority="5"],
+    .ndt-td[data-priority="5"] {
+        display: none;
+    }
+}
+
+/*    2. MOBILE - card layout  (≤ 768px)  */
+
+@media (max-width: 768px) {
+    .ndt-th.ndt-align-center,
+    .ndt-th.ndt-align-right,
+    .ndt-td.ndt-align-center,
+    .ndt-td.ndt-align-right {
+        text-align: left;
+    }
+
+    .ndt-scroll {
+        overflow-x: hidden;
+    }
+
+    .ndt-table {
+        width: 100%;
+        min-width: unset;
+        table-layout: auto;
+        display: block;
+    }
+
+    .ndt-thead {
+        display: none;
+    }
+
+    .ndt-tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .ndt-row {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 0.375rem 0.5rem;
+        background: var(--bg-default-100);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-default);
+        margin: 0 0 0.75rem 0;
+        padding: 0.75rem;
+        box-shadow: var(--ndt-shadow-sm);
+    }
+
+
+    .ndt-row:hover {
+        /*background: var(--bg-row-hover);*/
+    }
+
+    .ndt-row--skeleton {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+    }
+
+    .ndt-td {
+        display: contents;
+        padding: 0;
+        border: none;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: unset;
+        max-width: unset;
+    }
+
+    /* Label - generated from data-label attribute set by DataTableBody */
+    .ndt-td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        align-self: center;
+        grid-column: 1;
+    }
+
+    .ndt-td > * {
+        grid-column: 2;
+        align-self: center;
+    }
+
+
+    /*  Empty state: span both columns  */
+    .ndt-empty {
+        grid-column: 1 / -1;
+    }
+
+    .ndt-row--skeleton .ndt-td {
+        display: block;
+        padding: 0.3rem 0;
+        grid-column: 1 / -1;
+    }
+
+    .ndt-row--skeleton .ndt-td:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* 3. HIDDEN COLUMN INDICATOR    */
+.ndt-hidden-cols-badge {
+    display: none;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    background: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-default);
+    padding: 0.2rem 0.5rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+    .ndt-hidden-cols-badge {
+        display: inline-block;
+    }
+}
+
+
+
+@media (max-width: 768px) {
+    .ndt-td.ndt-td--menu {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        grid-column: 1 / -1;
+        order: 999;
+        padding: 0.5rem 0 0;
+        margin-top: 0.25rem;
+        border-top: 1px dashed var(--border-color);
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    .ndt-td.ndt-td--menu::before {
+        content: none;
+    }
+}
+
+
+@media (max-width: 768px) {
+    .ndt-spacer-row { display: block; }
+    .ndt-spacer-row td { display: block; height: 100%; padding: 0; border: 0; }
+}

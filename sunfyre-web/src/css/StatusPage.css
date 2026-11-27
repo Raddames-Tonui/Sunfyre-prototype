@@ -1,0 +1,88 @@
+.status-page {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-xxl) var(--space-xl);
+    text-align: center;
+    background: var(--bg-default-100);
+}
+
+/* Standalone (no app shell): fill the screen on its own */
+.status-page--viewport {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.status-icon {
+    width: 56px;
+    height: 56px;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.status-title {
+    font-size: 1.5rem;
+    color: var(--text-default);
+}
+
+.status-text {
+    max-width: 48ch;
+    color: var(--text-muted);
+    font-size: var(--font-size-lg);
+    line-height: 1.6;
+}
+
+.status-detail {
+    max-width: 100%;
+    color: var(--text-placeholder);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+}
+
+.status-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 0.75rem;
+    margin-top: var(--space-md);
+    width: max-content;
+    max-width: 100%;
+}
+
+.status-actions .btn-outline,
+.status-actions .btn-primary {
+    width: 100%;
+    min-width: 11rem;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .status-actions {
+        grid-auto-flow: row;
+        width: 100%;
+    }
+    .status-actions .btn-outline,
+    .status-actions .btn-primary {
+        min-width: 0;
+    }
+}
+
+.status-spark {
+    animation: status-spark 1.6s ease-in-out infinite;
+}
+.status-spark:nth-of-type(2) { animation-delay: 0.2s; }
+.status-spark:nth-of-type(3) { animation-delay: 0.4s; }
+
+@keyframes status-spark {
+    0%, 100% { opacity: 0.2; }
+    50%      { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .status-spark { animation: none; }
+}

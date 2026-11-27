@@ -1,0 +1,695 @@
+/* File: src/components/pdf/css/pdf-viewer.css */
+
+/* =====================================================================
+   PDF viewer (Business Central style)
+
+   The document fills the whole area below the Navbar. Every control
+   floats on top of it:
+
+     top left      title chip
+     top right     round close button
+     top centre    search bar (opens from the dock)
+     right side    details card (opens from the More menu)
+     bottom centre dock with the main controls, plus the More menu
+
+   Breakpoints
+     <= 900px   dock shows fewer buttons, the rest move into More
+     <= 640px   phone: smaller controls, dock spans the screen width
+     <= 400px   very small phones: tighter spacing
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   Page shell: the stage is the whole page
+   --------------------------------------------------------------------- */
+
+.pdf-page {
+    --pdf-float-bg: rgba(38, 38, 38, 0.96);
+    --pdf-float-bg-light: rgb(128 128 128);
+    --pdf-float-hover: rgba(255, 255, 255, 0.14);
+    --pdf-float-border: rgba(255, 255, 255, 0.12);
+    --pdf-float-text: #ffffff;
+    --pdf-float-muted: rgba(255, 255, 255, 0.68);
+    --pdf-edge: 16px;
+    --pdf-dock-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-default-400);
+}
+
+.pdf-page:fullscreen {
+    background: var(--bg-default-400);
+}
+
+.pdf-stage {
+    position: absolute;
+    inset: 0;
+}
+
+.pdf-viewer-host {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.pdf-viewer-host.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.pdf-viewer {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ---------------------------------------------------------------------
+   Loading and error states
+   --------------------------------------------------------------------- */
+
+.pdf-state {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.pdf-state--overlay {
+    background: var(--bg-default-400);
+}
+
+.pdf-state p {
+    margin: 0;
+    max-width: 46ch;
+    font-size: 0.9375rem;
+}
+
+.pdf-state h2 {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-default);
+}
+
+.pdf-state--error {
+    color: var(--warning-700, #b45309);
+}
+
+.pdf-state--error p {
+    color: var(--text-muted);
+}
+
+.pdf-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border-color-ligth);
+    border-top-color: var(--primary-600);
+    border-radius: 50%;
+    animation: pdf-spin 0.8s linear infinite;
+}
+
+@keyframes pdf-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.pdf-retry {
+    margin-top: 4px;
+    padding: 8px 18px;
+    border: 1px solid var(--primary-600);
+    border-radius: var(--border-radius-default);
+    background: var(--primary-600);
+    color: var(--text-inverted);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.pdf-retry:hover {
+    filter: brightness(1.08);
+}
+
+.pdf-retry:focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Auto hide
+   Every floating control carries .pdf-floating. After a few quiet seconds
+   the page gets .is-idle and they fade out, leaving only the document.
+   visibility keeps hidden buttons out of reach, so a first tap on a hidden
+   control only wakes the page instead of pressing the button by accident.
+   --------------------------------------------------------------------- */
+
+.pdf-page .pdf-floating {
+    transition:
+            opacity 0.25s ease,
+            visibility 0s linear 0s,
+            transform 0.12s ease,
+            background 0.12s ease;
+}
+
+.pdf-page.is-idle .pdf-floating {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+            opacity 0.4s ease,
+            visibility 0s linear 0.4s;
+}
+
+
+/* ---------------------------------------------------------------------
+   Top left: title chip
+   --------------------------------------------------------------------- */
+
+.pdf-title-chip {
+    position: absolute;
+    top: var(--pdf-edge);
+    left: var(--pdf-edge);
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: min(46vw, 420px);
+    padding: 8px 14px;
+    border-radius: var(--border-radius-default);
+    background: var(--pdf-float-bg-light);
+    color: var(--pdf-float-text);
+    font-size: 0.8125rem;
+    /*box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);*/
+    pointer-events: none;
+}
+
+.pdf-title-chip svg {
+    flex: none;
+    opacity: 0.8;
+}
+
+.pdf-title-chip span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------------------
+   Top right: round close button
+   --------------------------------------------------------------------- */
+
+.pdf-close {
+    position: absolute;
+    top: var(--pdf-edge);
+    right: var(--pdf-edge);
+    z-index: 7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--pdf-float-bg-light);
+    color: var(--pdf-float-text);
+    cursor: pointer;
+    /*box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);*/
+    transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.pdf-close:hover {
+    background: #000000;
+    transform: scale(1.05);
+}
+
+.pdf-close:focus-visible {
+    outline: 3px solid var(--primary-600);
+    outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------------------
+   Top centre: search bar
+   --------------------------------------------------------------------- */
+
+.pdf-searchbar {
+    position: absolute;
+    top: var(--pdf-edge);
+    left: 50%;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: min(520px, calc(100% - 2 * var(--pdf-edge) - 120px));
+    padding: 6px 8px 6px 14px;
+    border-radius: var(--border-radius-default);
+    background: var(--pdf-float-bg);
+    color: var(--pdf-float-text);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transform: translateX(-50%);
+}
+
+.pdf-searchbar__input {
+    flex: 1;
+    min-width: 0;
+    height: 34px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375rem;
+}
+
+.pdf-searchbar__input::placeholder {
+    color: var(--pdf-float-muted);
+}
+
+.pdf-searchbar__count {
+    flex: none;
+    min-width: 4.5rem;
+    text-align: right;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--pdf-float-muted);
+    white-space: nowrap;
+}
+
+.pdf-searchbar__button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.pdf-searchbar__button:hover:not(:disabled) {
+    background: var(--pdf-float-hover);
+}
+
+.pdf-searchbar__button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+
+/* ---------------------------------------------------------------------
+   Right side: details card
+   --------------------------------------------------------------------- */
+
+.pdf-details {
+    position: absolute;
+    top: calc(var(--pdf-edge) + 52px + 12px);
+    right: var(--pdf-edge);
+    z-index: 6;
+    width: min(340px, calc(100% - 2 * var(--pdf-edge)));
+    max-height: calc(100% - 52px - 2 * var(--pdf-edge) - 12px - 90px);
+    overflow-y: auto;
+    padding: 14px 16px 16px;
+    border: 1px solid var(--pdf-float-border);
+    border-radius: var(--border-radius-default);
+    background: var(--pdf-float-bg);
+    color: var(--pdf-float-text);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.pdf-details__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.pdf-details__header h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.pdf-details__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.pdf-details__close:hover {
+    background: var(--pdf-float-hover);
+}
+
+.pdf-details__list {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 16px;
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.pdf-details__list dt {
+    color: var(--pdf-float-muted);
+}
+
+.pdf-details__list dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ---------------------------------------------------------------------
+   Bottom centre: the dock
+   --------------------------------------------------------------------- */
+
+.pdf-dock-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: var(--pdf-dock-bottom);
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: calc(100% - 2 * var(--pdf-edge));
+    transform: translateX(-50%);
+}
+
+.pdf-dock {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 8px;
+    border-radius:var(--border-radius-default);
+    background: var(--pdf-float-bg);
+    color: var(--pdf-float-text);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.pdf-dock__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--border-radius-default);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.pdf-dock__button:hover:not(:disabled) {
+    background: var(--pdf-float-hover);
+}
+
+.pdf-dock__button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+}
+
+.pdf-dock__button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.pdf-dock__button[aria-pressed="true"] {
+    background: var(--primary-600);
+}
+
+.pdf-dock__page {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.pdf-dock__page-input {
+    width: 3.25rem;
+    height: 38px;
+    padding: 0 4px;
+    border: 1px solid var(--pdf-float-border);
+    border-radius: var(--border-radius-default);
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+    font: inherit;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.pdf-dock__page-input::-webkit-outer-spin-button,
+.pdf-dock__page-input::-webkit-inner-spin-button {
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.pdf-dock__page-input:focus-visible {
+    outline: 2px solid var(--primary-600);
+    outline-offset: 1px;
+}
+
+.pdf-dock__total {
+    color: var(--pdf-float-muted);
+    white-space: nowrap;
+}
+
+.pdf-dock__readout {
+    min-width: 3.1rem;
+    text-align: center;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--pdf-float-muted);
+}
+
+.pdf-dock__divider {
+    flex: none;
+    width: 1px;
+    height: 26px;
+    margin: 0 6px;
+    background: var(--pdf-float-border);
+}
+
+
+/* ---------------------------------------------------------------------
+   More menu (opens above the dock)
+   --------------------------------------------------------------------- */
+
+.pdf-menu-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.pdf-menu {
+    position: relative;
+    z-index: 1;
+    align-self: flex-end;
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    max-width: calc(100vw - 2 * var(--pdf-edge));
+    max-height: min(60vh, 460px);
+    margin-bottom: 10px;
+    padding: 6px;
+    overflow-y: auto;
+    border: 1px solid var(--pdf-float-border);
+    border-radius: var(--border-radius-default);
+    background: var(--pdf-float-bg);
+    color: var(--pdf-float-text);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.pdf-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: var(--border-radius-default);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9375rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.pdf-menu__item:hover:not(:disabled) {
+    background: var(--pdf-float-hover);
+}
+
+.pdf-menu__item:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: -2px;
+}
+
+.pdf-menu__item:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Duplicates of dock buttons, only needed where the dock is shorter */
+.pdf-menu__item.is-phone-only {
+    display: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   Smaller screens: fewer dock buttons, the rest live in More
+   --------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+    .pdf-dock .is-optional {
+        display: none;
+    }
+
+    .pdf-menu__item.is-phone-only {
+        display: flex;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   Phone
+   --------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+
+    .pdf-page {
+        --pdf-edge: 10px;
+        --pdf-dock-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pdf-close {
+        width: 44px;
+        height: 44px;
+    }
+
+    .pdf-title-chip {
+        max-width: calc(100% - 44px - 3 * var(--pdf-edge));
+        padding: 6px 12px;
+    }
+
+    .pdf-dock-wrap {
+        width: calc(100% - 2 * var(--pdf-edge));
+    }
+
+    .pdf-dock {
+        width: 100%;
+        justify-content: space-between;
+        padding: 6px;
+    }
+
+    .pdf-dock__button {
+        width: 42px;
+        height: 42px;
+    }
+
+    .pdf-dock__readout {
+        display: none;
+    }
+
+    .pdf-searchbar {
+        top: calc(var(--pdf-edge) + 44px + 8px);
+        width: calc(100% - 2 * var(--pdf-edge));
+    }
+
+    .pdf-details {
+        top: calc(var(--pdf-edge) + 44px + 8px);
+        max-height: calc(100% - 44px - 2 * var(--pdf-edge) - 8px - 80px);
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   Very small phones
+   --------------------------------------------------------------------- */
+
+@media (max-width: 400px) {
+
+    .pdf-dock__button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .pdf-dock__page-input {
+        width: 2.75rem;
+    }
+
+    .pdf-dock__divider {
+        margin: 0 2px;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   Short landscape screens (phones turned sideways)
+   --------------------------------------------------------------------- */
+
+@media (max-height: 480px) {
+
+    .pdf-page {
+        --pdf-dock-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pdf-dock__button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .pdf-title-chip {
+        display: none;
+    }
+}
+
+
+/* ---------------------------------------------------------------------
+   Accessibility
+   --------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pdf-viewer-host,
+    .pdf-close,
+    .pdf-page .pdf-floating,
+    .pdf-page.is-idle .pdf-floating {
+        transition: none;
+    }
+
+    .pdf-spinner {
+        animation-duration: 2.4s;
+    }
+}

@@ -1,0 +1,165 @@
+/* ------------------ MENU DENSITY ------------------
+   Tune the whole menu from these two values. Mouse devices get the compact
+   sizes; touch devices keep bigger targets so fingers can hit them. */
+:root {
+    --nav-item-h: 36px;
+    --nav-child-h: 36px;
+}
+@media (pointer: coarse) {
+    :root {
+        --nav-item-h: 40px;
+        --nav-child-h: 36px;
+    }
+}
+
+/* Menu rows that are buttons (groups, drill-down entries, back header)
+   look the same as the link rows */
+button.sidebar-item,
+button.sidebar-drilldown-header {
+    width: 100%;
+    border: none;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* The navy background needs a white focus ring to be visible */
+.sidebar-item:focus-visible,
+.sidebar-child-item:focus-visible,
+.sidebar-drilldown-header:focus-visible {
+    outline-color: #fff;
+    outline-offset: -3px;
+}
+
+.sidebar-item {
+    gap: 0.65rem;
+    padding: 0.35rem 0.6rem;
+    min-height: var(--nav-item-h);
+}
+
+.sidebar-top {
+    gap: 0.1rem;
+    padding: 0.4rem 0.4rem;
+}
+
+.sidebar-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-chevron {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+/* Children: indented under the icon, with a guide line */
+.sidebar-children {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0.1rem 0 0.25rem calc(0.6rem + 10px);
+    padding-left: 0.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar-child-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: var(--nav-child-h);
+    margin-top: 2px;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--border-radius-sm);
+    color: #fff;
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    opacity: 0.85;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.sidebar-child-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    opacity: 1;
+}
+.sidebar-child-item.active {
+    background-color: rgba(255, 255, 255, 0.14);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.sidebar-child-item.active::before {
+    content: "";
+    position: absolute;
+    left: calc(-0.5rem - 1px);
+    top: 5px;
+    bottom: 5px;
+    width: 3px;
+    background: var( --secondary-500);
+    border-radius: 2px;
+}
+
+/* Drill-down back header */
+.sidebar-drilldown-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+    flex-shrink: 0;
+    color: #fff;
+    font-size: var(--font-size-sm);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background-color 0.15s ease;
+}
+.sidebar-drilldown-header:hover { background-color: rgba(255, 255, 255, 0.08); }
+.sidebar-drilldown-title { font-weight: 600; }
+
+/* Collapsed desktop sidebar: icons only */
+.sidebar.collapsed .sidebar-chevron,
+.sidebar.collapsed .sidebar-children { display: none; }
+.sidebar.collapsed .sidebar-drilldown-header {
+    justify-content: center;
+    padding: 0.4rem 0;
+}
+
+/* ------------------ MENU SCROLLBAR ------------------
+   Thin, transparent track, no arrow buttons, soft light thumb.
+   Applies to the desktop sidebar and the mobile drawer (both scroll .sidebar-top).
+   The global arrow-button rules in index.css stay for the rest of the app. */
+.sidebar-top {
+    /* Chrome 121+ and Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+/* Safari and older Chromium */
+.sidebar-top::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.sidebar-top::-webkit-scrollbar-track {
+    background: transparent;
+}
+.sidebar-top::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+}
+.sidebar-top::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+/* Remove the arrow buttons. The long selectors are needed to beat the
+   equally specific global rules in index.css. */
+.sidebar-top::-webkit-scrollbar-button,
+.sidebar-top::-webkit-scrollbar-button:single-button,
+.sidebar-top::-webkit-scrollbar-button:single-button:vertical:decrement,
+.sidebar-top::-webkit-scrollbar-button:single-button:vertical:increment,
+.sidebar-top::-webkit-scrollbar-button:single-button:hover {
+    display: none;
+    width: 0;
+    height: 0;
+    background: none;
+}

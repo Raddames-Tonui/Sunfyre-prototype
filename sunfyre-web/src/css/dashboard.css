@@ -1,0 +1,398 @@
+/*
+  dashboard.css
+  Shop dashboard styles. Uses only tokens from variables.css, so dark theme and
+  high-contrast mode keep working. The only local colour is the violet tone,
+  which has no token yet.
+
+  Layout mirrors the AL page:
+    cuegroup  -> .dash-cues      (4 tiles)
+    card      -> .dash-card
+    promo     -> .dash-promo
+  Spans come from the page metadata (ColumnSpan / RowSpan) via inline style.
+*/
+
+.dash {
+  --tone-violet: #7c5cd6;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: var(--app-max-width);
+}
+
+/* Layer the tone over the surface, so tiles stay readable in dark mode */
+.dash-tone-warning { --tone: var(--warning-500); --tone-text: var(--accent-500); }
+.dash-tone-primary { --tone: var(--text-blue);   --tone-text: var(--primary-500); }
+.dash-tone-violet  { --tone: var(--tone-violet); --tone-text: var(--tone-violet); }
+.dash-tone-accent  { --tone: var(--accent-300);  --tone-text: var(--accent-500); }
+
+/* ------------------ CUE TILES ------------------ */
+
+.dash-cues {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dash-cue {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem 1.25rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 25%, transparent);
+  border-radius: var(--border-radius-lg);
+  background: color-mix(in srgb, var(--tone) 13%, var(--bg-default-100));
+  min-height: 112px;
+}
+
+.dash-cue-value {
+  font-size: 2rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: var(--tone-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-cue-caption {
+  font-size: var(--font-size-md);
+  color: var(--tone-text);
+  margin-bottom: 0.35rem;
+}
+
+.dash-cue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  min-height: 28px;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--text-secondary-700);
+  text-decoration: none;
+}
+.dash-cue-link:hover { text-decoration: underline; }
+
+/* The whole tile is clickable, the link text is the accessible name */
+.dash-cue-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.dash-cue-link:focus-visible { outline-offset: 0; }
+.dash-cue:has(.dash-cue-link:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
+.dash-cue-link:focus-visible { outline: none; }
+
+.dash-cue-icon {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-md);
+  background: var(--bg-default-100);
+  color: var(--tone-text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ------------------ MAIN GRID ------------------ */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* The right side has its own 7-column grid so the two promos (3 + 4)
+   fill it exactly, as in the AL page. */
+.dash-right {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* ------------------ CARD ------------------ */
+
+.dash-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg-default-100);
+  border: 1px solid var(--border-color-ligth);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--ndt-shadow-sm);
+}
+
+.dash-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border-color-ligth);
+}
+
+.dash-card-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-default);
+}
+
+.dash-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.dash-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 32px;
+  padding: 0 0.4rem;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--border-radius-sm);
+}
+.dash-text-btn:hover { background: var(--bg-row-hover); color: var(--text-default); }
+
+.dash-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-default-100);
+  color: var(--text-default);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.dash-pill-btn:hover { background: var(--bg-row-hover); }
+
+/* ------------------ SALES CARD ------------------ */
+
+.dash-donut-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 1rem;
+}
+
+.dash-donut {
+  width: min(100%, 260px);
+  height: auto;
+}
+
+.dash-donut-seg {
+  fill: none;
+  stroke-width: 26;
+}
+
+.dash-donut-label {
+  fill: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.dash-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.dash-stat { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.dash-stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-default);
+  font-variant-numeric: tabular-nums;
+}
+.dash-stat-caption { font-size: var(--font-size-sm); color: var(--text-muted); }
+
+.dash-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.1rem;
+  margin-top: 1.25rem;
+  list-style: none;
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+.dash-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.dash-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+/* ------------------ ORDERS LIST ------------------ */
+
+.dash-list { list-style: none; display: flex; flex-direction: column; }
+
+.dash-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border-color-ligth);
+}
+.dash-row:last-child { border-bottom: none; }
+
+.dash-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-md);
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.dash-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.dash-row-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-default);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-row-sub {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dash-row-value { text-align: left; }
+.dash-row-amount {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+  color: var(--text-default);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------ PROMOS ------------------ */
+
+.dash-promo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 25%, transparent);
+  border-radius: var(--border-radius-lg);
+  background: color-mix(in srgb, var(--tone) 13%, var(--bg-default-100));
+  overflow: hidden;
+}
+
+.dash-promo-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--border-radius-md);
+  background: var(--bg-default-100);
+  color: var(--tone-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.dash-promo-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text-default);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-promo-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--tone-text);
+}
+
+.dash-promo-caption,
+.dash-promo-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  max-width: 34ch;
+}
+
+.dash-promo .dash-pill-btn { align-self: flex-start; }
+
+/* ------------------ STATES ------------------ */
+
+.dash-empty {
+  padding: 2rem 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.dash-error {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--accent-300);
+  border-radius: var(--border-radius-md);
+  background: var(--accent-50);
+  color: var(--accent-600);
+  font-size: var(--font-size-sm);
+}
+
+/* ------------------ SKELETON PARTS ------------------ */
+
+.dash-skel-stack { display: flex; flex-direction: column; gap: 0.6rem; }
+.dash-skel-center { display: flex; justify-content: center; padding: 1rem 0; }
+.dash-skel-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 70px;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.7rem 0;
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+
+@media (max-width: 1200px) {
+  .dash-cues { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1024px) {
+  /* Cards stack, whatever ColumnSpan / RowSpan the metadata asks for */
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
+  .dash-grid > * { grid-column: auto !important; grid-row: auto !important; }
+}
+
+@media (max-width: 640px) {
+  .dash-cues { grid-template-columns: minmax(0, 1fr); }
+  .dash-right { grid-template-columns: minmax(0, 1fr); }
+  .dash-right > * { grid-column: auto !important; }
+  .dash-row { grid-template-columns: 40px minmax(0, 1fr) auto; }
+  .dash-row .dash-pill-btn { grid-column: 2 / -1; justify-self: start; }
+}

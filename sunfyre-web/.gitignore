@@ -1,0 +1,11 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env.local
+.env.*.local
+src/routeTree.gen.ts
+.DS_Store
+*.log
+
+.env

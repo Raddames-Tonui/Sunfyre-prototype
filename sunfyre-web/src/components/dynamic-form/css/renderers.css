@@ -1,0 +1,383 @@
+/* ImageField  */
+.ndt-df-image-field {
+    display:        flex;
+    flex-direction: column;
+    gap:            4px;
+}
+
+.ndt-df-image-field--disabled {
+    /*pointer-events: none;*/
+    /*pointer-events: auto;*/
+    opacity: 1;
+    filter: grayscale(0.5)
+}
+
+.ndt-df-image-preview {
+    position:        relative;
+    width:           120px;
+    height:          120px;
+    border:          1px dashed var(--border-color-dark);
+    border-radius:   var(--border-radius-default);
+    overflow:        hidden;
+    background:      var(--bg-muted);
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+}
+
+.ndt-df-image-preview-img {
+    width:      100%;
+    height:     100%;
+    object-fit: cover;
+    display:    block;
+}
+
+.ndt-df-image-placeholder {
+    display:         flex;
+    flex-direction:  column;
+    align-items:     center;
+    justify-content: center;
+    gap:             0.35rem;
+    padding:         1rem;
+    color:           var(--text-muted);
+    text-align:      center;
+    font-size:       var(--ndt-df-font-size);
+    width:           100%;
+    height:          100%;
+}
+
+.ndt-df-image-remove-btn {
+    position:        absolute;
+    top:             3px;
+    right:           3px;
+    width:           20px;
+    height:          20px;
+    border-radius:   var(--border-radius-default);
+    border:          none;
+    background:      rgba(0, 0, 0, 0.5);
+    color:           #fff;
+    font-size:       14px;
+    line-height:     1;
+    cursor:          pointer;
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    padding:         0;
+    transition:      background 0.15s;
+}
+
+.ndt-df-image-remove-btn:hover {
+    background: rgba(192, 57, 43, 0.9);
+}
+
+.ndt-df-image-progress-overlay {
+    position:        absolute;
+    inset:           0;
+    background:      rgba(0, 0, 0, 0.45);
+    display:         flex;
+    flex-direction:  column;
+    align-items:     center;
+    justify-content: center;
+    gap:             0.35rem;
+}
+
+.ndt-df-image-progress-bar {
+    width:         70%;
+    height:        3px;
+    background:    rgba(255, 255, 255, 0.3);
+    border-radius: var(--border-radius-default);
+    overflow:      hidden;
+}
+
+.ndt-df-image-progress-fill {
+    height:     100%;
+    background: #fff;
+    transition: width 0.1s linear;
+}
+
+.ndt-df-image-progress-text {
+    color:       #fff;
+    font-size:   0.7rem;
+    font-weight: 600;
+}
+
+.ndt-df-image-status--done {
+    position:    absolute;
+    bottom:      4px;
+    right:       5px;
+    color:       #22c55e;
+    font-size:   13px;
+    font-weight: 700;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.ndt-df-image-controls {
+    display:     flex;
+    align-items: center;
+    gap:         0.5rem;
+    flex-wrap:   wrap;
+}
+
+.ndt-df-image-upload-btn {
+    width: 80px;
+    padding:       0.2em 0.75em;
+    font-size:     var(--ndt-df-font-size);
+    font-family:   inherit;
+    border-radius: var(--border-radius-default);
+    border:        1px solid var(--border-color-dark);
+    background:    none;
+    cursor:        pointer;
+    color:         var(--text-default);
+    transition:    all 0.15s;
+    align-self:    flex-start;
+}
+
+.ndt-df-image-upload-btn:hover:not(:disabled) {
+    border-color: var(--ndt-df-accent);
+    color:        var(--text-secondary-700);
+    background:   var(--ndt-df-accent-light);
+}
+
+.ndt-df-image-upload-btn:disabled {
+    opacity: 0.5;
+    cursor:  not-allowed;
+}
+
+.ndt-df-image-media-id {
+    font-size:   0.7rem;
+    color:       var(--text-muted);
+    font-family: monospace;
+}
+
+.ndt-df-image-error {
+    font-size: 0.75rem;
+    color:     var(--ndt-df-error-color);
+    margin:    0;
+}
+
+
+/*  DisplayField */
+.ndt-df-display-wrap {
+    grid-column: 2;
+    grid-row:    1;
+    display:     flex;
+    align-items: center;
+    width:       100%;
+}
+
+.ndt-df-display-value {
+    display:       block;
+    width:         100%;
+    padding:       0.3125rem 0.5rem;
+    border:        1px solid var(--border-color-dark);
+    font-size:     var(--ndt-df-font-size);
+    font-family:   inherit;
+    background:    var(--bg-muted);
+    color:         var(--text-default);
+    line-height:   1.4;
+    cursor:        not-allowed;
+    border-radius: var(--border-radius-default);
+    white-space:   nowrap;
+    overflow:      hidden;
+    text-overflow: ellipsis;
+}
+
+.ndt-df-display-link {
+    color:           var(--ndt-df-accent);
+    text-decoration: underline;
+    word-break:      break-all;
+    cursor:          pointer;
+}
+
+.ndt-df-badge {
+    display:        inline-flex;
+    align-items:    center;
+    padding:        0.15em 0.6em;
+    border-radius:  var(--border-radius-default);
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.ndt-df-badge--default { background: var(--bg-default-300); color: var(--text-default); }
+.ndt-df-badge--success { background: #dcfce7;               color: #15803d; }
+.ndt-df-badge--warning { background: #fef9c3;               color: #a16207; }
+.ndt-df-badge--danger  { background: #fee2e2;               color: #b91c1c; }
+.ndt-df-badge--info    { background: #dbeafe;               color: #1d4ed8; }
+.ndt-df-badge--primary { background: var(--ndt-df-accent-light); color: var(--ndt-df-accent); }
+.ndt-df-badge--muted   { background: var(--bg-default-300); color: var(--text-muted); }
+
+
+/* AutocompleteField */
+
+
+.ndt-df-autocomplete {
+    --ac-bg:            var(--bg-default-100);     /* input background          */
+    --ac-bg-dropdown:   var(--bg-default-200);     /* dropdown panel            */
+    --ac-bg-hover:      var(--bg-muted);           /* option hover              */
+    --ac-bg-active:     var(--primary-50);         /* selected option bg        */
+    --ac-border:        var(--border-color-dark);  /* all borders               */
+    --ac-text:          var(--text-default);       /* primary text              */
+    --ac-text-muted:    var(--text-muted);         /* placeholder / spinner     */
+    --ac-text-active:   var(--text-secondary-600); /* selected option label     */
+    --ac-border-active: var(--text-secondary-600); /* selected option border    */
+    --ac-border-focus:  var(--ndt-df-input-border-focus);
+
+    position: relative;
+    width:    100%;
+}
+
+/* Dark theme override — one block, four variables */
+[data-theme="dark"] .ndt-df-autocomplete {
+    --ac-bg:            var(--bg-default-100);   /* #262626 */
+    --ac-bg-dropdown:   var(--bg-default-300);   /* #181818 */
+    --ac-bg-hover:      var(--bg-muted);         /* #303030 */
+    --ac-bg-active:     var(--bg-default-200);   /* #202020 — no blue tint in dark */
+    --ac-border:        var(--border-color-dark); /* #707070 */
+    --ac-text:          var(--text-default);     /* #f3f3f3 */
+    --ac-text-muted:    var(--text-muted);       /* #e3e3e3 */
+    --ac-text-active:   var(--text-secondary-600); /* #e3e3e3 */
+    --ac-border-active: var(--border-color-dark); /* #707070 */
+    --ac-border-focus:  var(--border-color-dark);
+}
+
+.ndt-df-autocomplete-input-wrap {
+    position:    relative;
+    display:     flex;
+    align-items: center;
+    width:       100%;
+}
+
+/* Mirrors .ndt-df-field input exactly */
+.ndt-df-autocomplete-input {
+    width:         100%;
+    padding:       0.3125rem 1.6rem 0.3125rem 0.5rem;
+    border:        1px solid var(--border-color-dark);
+    font-size:     var(--ndt-df-font-size);
+    font-family:   inherit;
+    background:    var(--ac-bg);
+    color:         var(--ac-text);
+    outline:       none;
+    transition:    border-color 0.14s;
+    line-height:   1.4;
+    border-radius: var(--border-radius-default);
+}
+
+.ndt-df-autocomplete-input:focus {
+    border-color: var(--ac-border-focus);
+}
+
+.ndt-df-autocomplete-input.ndt-df-input--error {
+    border-color: var(--ndt-df-error-color) !important;
+}
+
+.ndt-df-autocomplete-input:disabled {
+    background: var(--bg-muted);
+    color:      var(--ac-text-muted);
+    cursor:     not-allowed;
+}
+
+/* Spinner */
+.ndt-df-autocomplete-spinner {
+    position:       absolute;
+    right:          0.4rem;
+    display:        flex;
+    align-items:    center;
+    color:          var(--ac-text-muted);
+    animation:      ndt-ac-spin 0.7s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes ndt-ac-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Clear × */
+.ndt-df-autocomplete-clear {
+    position:    absolute;
+    right:       0.4rem;
+    background:  none;
+    border:      none;
+    color:       var(--ac-text-muted);
+    font-size:   1rem;
+    line-height: 1;
+    cursor:      pointer;
+    padding:     0;
+    display:     flex;
+    align-items: center;
+    transition:  color 0.12s;
+}
+
+.ndt-df-autocomplete-clear:hover {
+    color: var(--ac-text);
+}
+
+/* Dropdown panel — mirrors .ndt-df-options */
+.ndt-df-autocomplete-dropdown {
+    position:      absolute;
+    top:           calc(100% + 2px);
+    left:          0;
+    right:         0;
+    z-index:       200;
+    background:    var(--ac-bg-dropdown);
+    border:        1px solid var(--border-color-dark);
+    border-radius: var(--border-radius-default);
+    box-shadow:    var(--shadow-md);
+    margin:        0;
+    padding:       3px;
+    list-style:    none;
+    max-height:    200px;
+    overflow-y:    auto;
+}
+
+/* Option row — mirrors .ndt-df-option */
+.ndt-df-autocomplete-option {
+    padding:       0.25rem 0.5rem;
+    border-radius: var(--border-radius-default);
+    font-size:     var(--ndt-df-font-size);
+    color:         var(--ac-text);
+    cursor:        pointer;
+    border:        1px solid transparent;
+    transition:    background 0.1s;
+    user-select:   none;
+}
+
+.ndt-df-autocomplete-option:hover {
+    background: var(--ac-bg-hover);
+}
+
+.ndt-df-autocomplete-option--active {
+    background:   var(--ac-bg-active);
+    border-color: var(--ac-border-active);
+    color:        var(--ac-text-active);
+    font-weight:  600;
+}
+
+.ndt-df-autocomplete-empty {
+    padding:    0.5rem;
+    font-size:  var(--ndt-df-font-size);
+    color:      var(--ac-text-muted);
+    text-align: center;
+}
+
+.ndt-df-autocomplete-err {
+    font-size: 0.75rem;
+    color:     var(--ndt-df-error-color);
+    margin:    1px 0 0;
+}
+
+/* Read-only / view mode — identical to a disabled input */
+.ndt-df-autocomplete-display {
+    width:         100%;
+    padding:       0.3125rem 0.5rem;
+    border:        1px solid var(--border-color-dark);
+    font-size:     var(--ndt-df-font-size);
+    font-family:   inherit;
+    background:    var(--bg-muted);
+    color:         var(--ac-text);
+    line-height:   1.4;
+    cursor:        not-allowed;
+    border-radius: var(--border-radius-default);
+}
+

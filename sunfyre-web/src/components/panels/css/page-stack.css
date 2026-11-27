@@ -1,0 +1,110 @@
+.ps-root {
+    position: fixed;
+    top: var(--navbar-height, 48px);
+    left: 0; right: 0; bottom: 0;
+    z-index: var(--z-panels, 1000);
+    pointer-events: none;
+    overflow: visible;
+}
+
+.ps-backdrop {
+    position: fixed;
+    top: var(--navbar-height, 48px);
+    left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    transition: background-color .18s ease;
+}
+.ps-backdrop--active  { pointer-events: auto; }
+.ps-backdrop--passive { pointer-events: none; }
+
+.ps-panel {
+    position: fixed;
+    top: var(--navbar-height, 48px);
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-origin: center top;
+    background: var(--bg-default-100);
+    border-top: none;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    pointer-events: auto;
+    box-shadow: 0 10px 24px rgba(0,0,0,.08), 0 22px 60px rgba(0,0,0,.12);
+    padding: 0 2vw;
+    transition: width .28s cubic-bezier(.25,.46,.45,.94);
+}
+
+/* Slide only, never transparent, so there is nothing to see through */
+@keyframes ps-in {
+    from { transform: translateX(-50%) translateY(8px); }
+    to   { transform: translateX(-50%) translateY(0); }
+}
+
+
+/* Buried panels are shaded with a static layer instead of an animated filter */
+.ps-panel--buried::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .04);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ps-panel__header {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    flex-shrink: 0;
+}
+.ps-panel__breadcrumb {
+    display: flex; align-items: center; gap: 5px; min-width: 0;
+    font-size: .8rem; color: var(--text-muted);
+    overflow: hidden; white-space: nowrap; font-weight: 600;
+}
+.ps-panel__crumb      { display: flex; align-items: center; gap: 4px; }
+.ps-panel__crumb-link { color: var(--text-blue); cursor: pointer; }
+.ps-panel__crumb-link:hover { text-decoration: underline; }
+.ps-panel__crumb-sep  { color: var(--text-muted); }
+.ps-panel__crumb-current { font-size: 12px; font-weight: 600; color: var(--text-default); }
+
+.ps-panel__actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+.ps-panel__nav-btn,
+.ps-panel__close-btn {
+    width: 28px; height: 28px; border: none; background: transparent;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; color: var(--text-muted);
+    border-radius: var(--border-radius-default); font-size: 1rem;
+    transition: background .12s ease, color .12s ease;
+}
+.ps-panel__nav-btn:hover   { background: var(--bg-row-hover); color: var(--text-default); }
+.ps-panel__close-btn:hover { background: #fee2e2; color: #991b1b; }
+
+.ps-panel__body { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; }
+
+@media (max-width: 1024px) {
+    .ps-panel {
+        width: 100vw !important;
+        top: var(--navbar-height, 48px) !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        transform: none !important;
+        padding: 0 12px;
+        animation: none;
+    }
+    .ps-panel--top { animation: none; }
+}
+
+/* ---------------------------------------------------------------
+   Full width entries (openPage(..., "full")), used by the PDF viewer.
+   Fills everything below the Navbar, edge to edge, no gutters.
+   --------------------------------------------------------------- */
+.ps-panel--full {
+    padding: 0;
+}
+
+[data-theme="dark"] .ps-panel { box-shadow: 0 24px 70px rgba(0,0,0,.45); }

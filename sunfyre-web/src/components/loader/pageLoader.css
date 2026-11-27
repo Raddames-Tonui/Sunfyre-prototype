@@ -1,0 +1,58 @@
+.page-loader {
+  display: flex;
+  min-height: 60vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.monitor-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--primary-500);
+}
+
+.ml-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.ml-grid span {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--primary-500);
+  animation: ml-pulse 1.2s infinite ease-in-out;
+}
+
+.ml-grid span:nth-child(1) { animation-delay: 0s; }
+.ml-grid span:nth-child(2) { animation-delay: 0.1s; }
+.ml-grid span:nth-child(3) { animation-delay: 0.2s; }
+.ml-grid span:nth-child(4) { animation-delay: 0.3s; }
+.ml-grid span:nth-child(5) { animation-delay: 0.4s; }
+.ml-grid span:nth-child(6) { animation-delay: 0.5s; }
+.ml-grid span:nth-child(7) { animation-delay: 0.6s; }
+.ml-grid span:nth-child(8) { animation-delay: 0.7s; }
+.ml-grid span:nth-child(9) { animation-delay: 0.8s; }
+
+@keyframes ml-pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); background: var(--primary-600); }
+}
+
+.ml-text {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Full-viewport variant, used only for first app boot */
+.page-loader.full-viewport {
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--bg-default-200);
+}

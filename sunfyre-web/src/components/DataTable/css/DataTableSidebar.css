@@ -1,0 +1,450 @@
+
+.ndts-panel {
+    flex: 0 0 0;
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+    border-left: 0 solid var(--border-color);
+    background: var(--bg-default-100);
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+
+    opacity: 0;
+    transform: translateX(14px);
+
+    transition:
+            flex-basis 0.38s cubic-bezier(0.22,1,0.36,1),
+            width 0.38s cubic-bezier(0.22,1,0.36,1),
+            opacity 0.28s ease,
+            transform 1.38s cubic-bezier(0.22,1,0.36,1),
+            border-left-width 0s 0.38s;
+}
+
+.ndts-panel--open {
+    flex-basis: 300px;
+    width: 300px;
+    min-width: 300px;
+
+    border-left-width: 1px;
+    box-shadow: 4px 8px 8px var(--border-color);
+
+    opacity: 1;
+    transform: translateX(0);
+
+    transition:
+            flex-basis 0.38s cubic-bezier(0.22,1,0.36,1),
+            width 0.38s cubic-bezier(0.22,1,0.36,1),
+            opacity 0.28s ease,
+            transform 0.38s cubic-bezier(0.22,1,0.36,1),
+            border-left-width 0s 0s;
+}
+
+.ndts-backdrop {
+    display: none;
+}
+
+/*  Header (tabs + close button) */
+.ndts-header {
+    display: flex;
+    align-items: center;
+    padding: 0.5625rem 0.375rem;
+    border-bottom: 1px solid var(--border-color);
+    width: 100%;
+    flex-shrink: 0;
+    gap: 0.25rem;
+}
+
+.ndts-tabs {
+    display: flex;
+    gap: 0.125rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.ndts-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius-default);
+    background: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-default);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+}
+
+.ndts-tab:hover {
+    color: var(--text-secondary-600);
+}
+
+.ndts-tab--active {
+    color: var(--text-secondary-600);
+}
+
+.ndts-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border: none;
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.ndts-close:hover {
+    color: var(--ndt-danger);
+    background: #fef2f2;
+}
+
+/* Body */
+
+.ndts-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    width: 100%;
+    bottom: 0;
+    padding-top: 0.4rem;
+
+    opacity: 0;
+    transform: translateX(10px);
+
+    transition:
+            opacity 0.32s ease,
+            transform 0.38s cubic-bezier(0.22,1,0.36,1);
+}
+
+.ndts-panel--open .ndts-body {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.ndts-section {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ndts-mode-tabs {
+    display: flex;
+    padding: 0.625rem 0.75rem 0.5rem;
+    flex-shrink: 0;
+}
+
+.ndts-mode-tab {
+    flex: 1;
+    padding: 0.3rem 0;
+    border: 1px solid var(--border-color);
+    background: none;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-default);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.ndts-mode-tab:first-child {
+    border-radius: var(--border-radius-default) 0 0 var(--border-radius-default);
+}
+
+.ndts-mode-tab:last-child {
+    border-radius: 0 var(--border-radius-default) var(--border-radius-default) 0;
+    border-left: none;
+}
+
+.ndts-mode-tab--active {
+    background: var(--primary-600);
+    border-color: var(--primary-600);
+    color: #fff;
+    font-weight: 600;
+}
+
+/*  Rules list  */
+
+.ndts-rules {
+    flex: 1;
+    padding: 0 0.75rem 0.625rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ndts-empty {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Rule card */
+
+.ndts-rule-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-default);
+    background: var(--bg-muted);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ndts-rule-card--indented {
+    border-color: var(--border-color);
+    background: var(--bg-muted);
+}
+
+.ndts-rule-row {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Inputs */
+
+.ndts-input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-default);
+    font-size: 0.75rem;
+    background: var(--bg-default-100);
+    color: var(--text-default);
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.15s;
+}
+
+.ndts-input--flex {
+    flex: 1;
+    width: auto;
+}
+
+.ndts-input:focus {
+    border-color: var(--primary-600);
+}
+
+.ndts-between {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    width: 100%;
+}
+
+.ndts-between .ndts-input {
+    flex: 1;
+}
+
+.ndts-between-sep {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* Remove button */
+
+.ndts-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius-default);
+    background: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    padding: 0;
+}
+
+.ndts-remove:hover {
+    border-color: var(--ndt-danger);
+    color: var(--ndt-danger);
+    background: #fef2f2;
+}
+
+/* Add button */
+
+.ndts-add-btn {
+    display: block;
+    width: 120px;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--border-radius-default);
+    background: none;
+    color: var(--text-secondary-600);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+}
+
+.ndts-add-btn:hover {
+    border-color: var(--primary-600);
+    background: var(--primary-50);
+}
+
+.ndts-add-btn--sm {
+    margin-top: 0.25rem;
+    font-size: 0.68rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Groups */
+
+.ndts-group {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-default);
+    padding: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.ndts-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ndts-group-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-default);
+    text-transform: uppercase;
+}
+
+.ndts-or-hint {
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-muted);
+}
+
+.ndts-or-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    background: var(--primary-600);
+    color: #fff;
+    border-radius: 3px;
+    padding: 0.1rem 0.3rem;
+}
+
+/* Footer */
+
+.ndts-footer {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+}
+
+.ndts-btn {
+    flex: 1;
+    padding: 0.25rem 0;
+    border-radius: var(--border-radius-default);
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+}
+
+.ndts-btn--ghost {
+    background: none;
+    border-color: var(--border-color);
+    color: var(--text-default);
+}
+
+.ndts-btn--ghost:hover {
+    border-color: var(--text-muted);
+}
+
+.ndts-btn--primary {
+    background: var(--primary-600);
+    border-color: var(--primary-600);
+    color: #fff;
+}
+
+.ndts-btn--primary:hover {
+    background: var(--primary-700);
+    border-color: var(--primary-700);
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    .ndts-backdrop--visible {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 20;
+        animation: ndts-fade-in 0.22s ease;
+    }
+
+    .ndts-panel {
+        position: fixed;
+        top: 48px;
+        right: 0;
+        height: 100dvh;
+        width: min(320px, 92vw) !important;
+        min-width: 0 !important;
+        flex-basis: unset !important;
+        z-index: 20;
+
+        border-left: 1px solid var(--border-color);
+        box-shadow: -4px 0 24px rgba(0,0,0,0.18);
+
+        transform: translateX(100%);
+        opacity: 0;
+
+        pointer-events: none;
+        visibility: hidden;
+
+        transition:
+                transform 0.38s cubic-bezier(0.22,1,0.36,1),
+                opacity 0.28s ease,
+                visibility 0s 0.38s;
+    }
+
+    .ndts-panel--open {
+        transform: translateX(0);
+        opacity: 1;
+
+        pointer-events: auto;
+        visibility: visible;
+
+        transition:
+                transform 0.38s cubic-bezier(0.22,1,0.36,1),
+                opacity 0.28s ease,
+                visibility 0s 0s;
+    }
+}
+
+@keyframes ndts-fade-in {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+
+

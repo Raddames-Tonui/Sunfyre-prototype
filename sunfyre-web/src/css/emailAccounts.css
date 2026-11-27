@@ -1,0 +1,163 @@
+/* Email accounts page and setup wizard. Uses your theme variables where they exist. */
+
+.ea-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.ea-table-wrap { overflow-x: auto; }
+
+.ea-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+.ea-table th,
+.ea-table td {
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border-color, #e3e3e3);
+    vertical-align: middle;
+}
+.ea-table th { font-weight: 600; white-space: nowrap; }
+.ea-table td.ea-actions { white-space: nowrap; text-align: right; }
+.ea-table td.ea-actions button + button { margin-left: 0.5rem; }
+
+.ea-badge {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+}
+.ea-badge.ok     { color: #1a7f4b; }
+.ea-badge.warn   { color: #a15c00; }
+.ea-badge.bad    { color: #b3261e; }
+.ea-badge.muted  { color: var(--text-muted, #6b6b6b); }
+.ea-badge + .ea-badge { margin-left: 0.35rem; }
+
+/* ---------- wizard ---------- */
+
+.ea-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: -0.25rem -0.25rem 1.25rem;
+    padding: 0.6rem 0.9rem;
+    background: var(--surface-muted, rgba(127, 127, 127, 0.12));
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.ea-copy h4 { margin: 1.25rem 0 0.25rem; font-size: 1rem; }
+.ea-copy h4:first-child { margin-top: 0; }
+.ea-copy p  { margin: 0 0 0.5rem; line-height: 1.5; }
+
+.ea-type-list {
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+    border: 1px solid var(--border-color, #e3e3e3);
+    border-radius: 4px;
+    overflow: hidden;
+}
+.ea-type-head,
+.ea-type-row {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(9rem, 14rem) 1fr;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+}
+.ea-type-head {
+    font-size: 0.82rem;
+    color: var(--text-muted, #6b6b6b);
+    border-bottom: 1px solid var(--border-color, #e3e3e3);
+}
+.ea-type-row {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--border-color, #e3e3e3);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+.ea-type-row:hover { background: rgba(127, 127, 127, 0.08); }
+.ea-type-row[aria-pressed="true"] { background: rgba(0, 150, 150, 0.18); }
+.ea-type-row:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.ea-type-icon { width: 24px; height: 24px; object-fit: contain; }
+.ea-type-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: rgba(127, 127, 127, 0.2);
+}
+
+/* label ........ [input] rows, like the Business Central form */
+.ea-form { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.ea-row {
+    display: grid;
+    grid-template-columns: minmax(8rem, 40%) 1fr;
+    align-items: center;
+    gap: 0.75rem;
+}
+.ea-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+}
+.ea-label > span { white-space: nowrap; }
+.ea-leader {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 2px dotted var(--border-color, #c9c9c9);
+    transform: translateY(3px);
+}
+.ea-req { color: #d62b2b; font-size: 1.1rem; line-height: 1; }
+
+.ea-control input[type="text"],
+.ea-control input[type="email"],
+.ea-control input[type="password"],
+.ea-control input[type="number"],
+.ea-control select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--border-color, #8a8a8a);
+    border-radius: 2px;
+    background: var(--input-bg, transparent);
+    color: inherit;
+    font: inherit;
+}
+.ea-control input[type="number"] { text-align: right; }
+.ea-control input:focus,
+.ea-control select:focus { outline: 2px solid #0a8f8f; outline-offset: 0; }
+.ea-control input.ea-invalid { border-color: #d62b2b; }
+.ea-hint { display: block; margin-top: 0.25rem; font-size: 0.8rem; color: var(--text-muted, #6b6b6b); }
+
+.ea-error { color: #b3261e; margin: 0.5rem 0 0; }
+.ea-ok    { color: #1a7f4b; margin: 0.5rem 0 0; }
+
+.ea-footer-spacer { flex: 1; }
+
+@media (max-width: 560px) {
+    .ea-row { grid-template-columns: 1fr; gap: 0.25rem; }
+    .ea-leader { display: none; }
+    .ea-type-head,
+    .ea-type-row { grid-template-columns: 2rem 1fr; }
+    .ea-type-head span:last-child,
+    .ea-type-row span:last-child { grid-column: 2; }
+}
